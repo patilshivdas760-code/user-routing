@@ -1,0 +1,35 @@
+<div class="container mt-4">
+    <div class="card shadow p-3">
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>Sr No</th>
+                        <th>User Name</th>
+                        <th>User Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let user of userArr; let i = index" class="text-center">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ user.userName }}</td>
+                        <td>
+                            <span class="badge bg-primary">
+                                {{ user.userRole }}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-warning" [routerLink]="['/user', user.userId]">
+                                View Details
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
